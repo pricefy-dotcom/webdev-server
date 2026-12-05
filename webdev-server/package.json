@@ -1,0 +1,47 @@
+{
+  "name": "webdev-server",
+  "version": "1.0.0",
+  "description": "Node.js HTTP Web server for the Kambaz application",
+  "keywords": [
+    "Node",
+    "REST",
+    "Server",
+    "HTTP",
+    "Web",
+    "Development"
+  ],
+  "homepage": "https://github.com/pricefy-dotcom/webdev-server/tree/main#readme",
+  "bugs": {
+    "url": "https://github.com/pricefy-dotcom/webdev-server/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pricefy-dotcom/webdev-server.git#main"
+  },
+  "license": "ISC",
+  "author": "Tyler Price",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "start": "tsx index.ts",
+    "dev": "nodemon --exec tsx index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "mongoose": "^9.13.2",
+    "tsx": "^4.23.15",
+    "uuid": "^14.0.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/express-session": "^1.19.0",
+    "@types/node": "^22.20.5",
+    "nodemon": "^3.1.14",
+    "typescript": "^5.9.3"
+  }
+}

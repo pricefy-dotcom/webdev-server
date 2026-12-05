@@ -1,38 +1,14 @@
 import EnrollmentsDao from "./dao";
 
-export default function EnrollmentRoutes(app, db) {
-  const dao = EnrollmentsDao(db);
+// Enroll / unenroll now live in Courses/routes.ts (6.4.3.4).
+// This keeps the Chapter 5 "list all enrollments" route your client uses.
+export default function EnrollmentRoutes(app) {
+  const dao = EnrollmentsDao();
 
-  // "current" means the signed-in user
-  const resolveUserId = (req, res) => {
-    let { userId } = req.params;
-    if (userId === "current") {
-      const currentUser = req.session["currentUser"];
-      if (!currentUser) {
-        res.sendStatus(401);
-        return null;
-      }
-      userId = currentUser._id;
-    }
-    return userId;
-  };
-
-  const findAllEnrollments = (req, res) => {
-    res.json(dao.findAllEnrollments());
-  };
-  const enrollUserInCourse = (req, res) => {
-    const userId = resolveUserId(req, res);
-    if (!userId) return;
-    res.json(dao.enrollUserInCourse(userId, req.params.courseId));
-  };
-  const unenrollUserFromCourse = (req, res) => {
-    const userId = resolveUserId(req, res);
-    if (!userId) return;
-    dao.unenrollUserFromCourse(userId, req.params.courseId);
-    res.sendStatus(200);
+  const findAllEnrollments = async (req, res) => {
+    const enrollments = await dao.findAllEnrollments();
+    res.json(enrollments);
   };
 
   app.get("/api/enrollments", findAllEnrollments);
-  app.post("/api/users/:userId/courses/:courseId", enrollUserInCourse);
-  app.delete("/api/users/:userId/courses/:courseId", unenrollUserFromCourse);
 }

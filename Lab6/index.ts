@@ -2,16 +2,20 @@ import mongoose from "mongoose";
 import { v4 as uuidv4 } from "uuid";
 import model from "./model";
 
-// Lab 6: connection status (6.2.2) and todos CRUD with Mongoose (6.2.5)
 export default function Lab6(app) {
-  // readyState: 0 disconnected, 1 connected, 2 connecting, 3 disconnecting
-  const getStatus = (req, res) => {
+    const getStatus = (req, res) => {
     const states = ["disconnected", "connected", "connecting", "disconnecting"];
     const readyState = mongoose.connection.readyState;
+    const configured = !!process.env.DATABASE_CONNECTION_STRING;
     res.json({
+      mongo: readyState === 1,
       readyState,
       status: states[readyState],
       database: mongoose.connection.name,
+      databaseConnectionString: configured ? "set" : "not set",
+      ...(configured
+        ? {}
+        : { note: "DATABASE_CONNECTION_STRING not set; using local MongoDB" }),
     });
   };
   const findTodos = async (req, res) => {

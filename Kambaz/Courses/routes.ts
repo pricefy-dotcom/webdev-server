@@ -28,7 +28,7 @@ export default function CourseRoutes(app) {
     const courses = await enrollmentsDao.findCoursesForUser(userId);
     res.json(courses);
   };
-  // 6.4.1.2 + 6.4.3: create the course, then enroll the signed-in user
+  // Create the course, then enroll the signed in user
   const createCourse = async (req, res) => {
     const currentUser = req.session["currentUser"];
     const newCourse = await dao.createCourse(req.body);
@@ -37,20 +37,20 @@ export default function CourseRoutes(app) {
     }
     res.json(newCourse);
   };
-  // 6.4.1.3 + 6.4.3.3: remove the course's enrollments, then the course
+  // Remove the course's enrollments, then the course
   const deleteCourse = async (req, res) => {
     const { courseId } = req.params;
     await enrollmentsDao.unenrollAllUsersFromCourse(courseId);
     const status = await dao.deleteCourse(courseId);
     res.json(status);
   };
-  // 6.4.1.4
+  
   const updateCourse = async (req, res) => {
     const { courseId } = req.params;
     const status = await dao.updateCourse(courseId, req.body);
     res.json(status);
   };
-  // 6.4.3.4: enroll / unenroll ("current" resolves to the session user)
+  // Enroll / unenroll 
   const resolveUserId = (req, res) => {
     let { uid } = req.params;
     if (uid === "current") {
@@ -75,7 +75,7 @@ export default function CourseRoutes(app) {
     const status = await enrollmentsDao.unenrollUserFromCourse(uid, req.params.cid);
     res.json(status);
   };
-  // 6.4.3.5: students in a course
+  // Students in a course
   const findUsersForCourse = async (req, res) => {
     const users = await enrollmentsDao.findUsersForCourse(req.params.cid);
     res.json(users);

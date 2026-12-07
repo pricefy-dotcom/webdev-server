@@ -11,6 +11,8 @@ import CourseRoutes from "./Kambaz/Courses/routes";
 import ModuleRoutes from "./Kambaz/Modules/routes";
 import AssignmentRoutes from "./Kambaz/Assignments/routes";
 import EnrollmentRoutes from "./Kambaz/Enrollments/routes";
+import QuizRoutes from "./Kambaz/Quizzes/routes";
+import AttemptRoutes from "./Kambaz/Attempts/routes";
 
 // 6.2.1–6.2.2: connect to MongoDB (local by default, Atlas in production)
 const CONNECTION_STRING =
@@ -44,6 +46,8 @@ CourseRoutes(app);
 ModuleRoutes(app);
 AssignmentRoutes(app);
 EnrollmentRoutes(app);
+QuizRoutes(app);
+AttemptRoutes(app);
 Lab5(app);
 Lab6(app);
 Hello(app);
